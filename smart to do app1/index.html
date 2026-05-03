@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart To-Do</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Smart To-Do App</h1>
+
+    <input type="text" id="taskInput" placeholder="Task">
+    <select id="priorityInput">
+        <option value="1">High</option>
+        <option value="2">Medium</option>
+        <option value="3">Low</option>
+    </select>
+    <input type="date" id="deadlineInput">
+    <button onclick="addTask()">Add Task</button>
+
+    <ul>
+        {% for task in tasks %}
+        <li>
+            {{ task[1] }} | Priority: {{ task[2] }} | Deadline: {{ task[3] }}
+            {% if task[4] == 0 %}
+            <button onclick="completeTask({{ task[0] }})">Complete</button>
+            {% else %}
+            ✓ Completed
+            {% endif %}
+            <button onclick="deleteTask({{ task[0] }})">Delete</button>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <a href="/logout">Logout</a>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
